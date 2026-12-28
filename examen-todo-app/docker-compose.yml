@@ -7,7 +7,6 @@ services:
       - MONGODB_DB=${MONGODB_DB}
       - MONGODB_USER=${MONGODB_USER}
       - MONGODB_PWD=${MONGODB_PWD}
-      - STORAGE=mongodb
     networks:
       - todo-app
   frontend:
