@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    container_name: backend
+    environment:
+      - MONGODB_HOST=${MONGODB_HOST}
+      - MONGODB_DB=${MONGODB_DB}
+      - MONGODB_USER=${MONGODB_USER}
+      - MONGODB_PWD=${MONGODB_PWD}
+      - STORAGE=mongodb
+    networks:
+      - todo-app
+
+networks:
+  todo-app:
+    name: todo-app
+    external: true
