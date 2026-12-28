@@ -1,0 +1,27 @@
+services:
+  traefik:
+    image: traefik:v3.8
+    container_name: traefik
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - todo-app
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--api.dashboard=true"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.todo.rule=Host(`dashboard.localhost`)"
+      - "traefik.http.routers.todo.entrypoints=web"
+      - "traefik.http.routers.dashboard.service=api@internal"
+networks:
+  todo-app:
+    name: todo-app
+    external: true
