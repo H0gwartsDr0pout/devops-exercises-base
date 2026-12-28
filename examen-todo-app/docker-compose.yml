@@ -10,6 +10,13 @@ services:
       - STORAGE=mongodb
     networks:
       - todo-app
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "8080:80"
+    networks:
+      - todo-app
 
 networks:
   todo-app:
