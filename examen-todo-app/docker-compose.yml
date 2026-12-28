@@ -12,6 +12,12 @@ services:
       - todo-app
     depends_on:
       - database
+    labels:
+      - "traefik.enable=true"
+      # Path-based routing
+      - "traefik.http.routers.backend.rule=Host(`todo.localhost`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.backend.entrypoints=web"
+      - "traefik.http.services.backend.loadbalancer.server.port=4000"
   frontend:
     build: ./frontend
     container_name: frontend
@@ -19,6 +25,12 @@ services:
       - "8080:80"
     networks:
       - todo-app
+    labels:
+      - "traefik.enable=true"
+      # Path-based routing
+      - "traefik.http.routers.frontend.rule=Host(`todo.localhost`)"
+      - "traefik.http.routers.frontend.entrypoints=web"
+      - "traefik.http.services.frontend.loadbalancer.server.port=4000"
   database:
     image: mongo:4.4.6
     container_name: database
