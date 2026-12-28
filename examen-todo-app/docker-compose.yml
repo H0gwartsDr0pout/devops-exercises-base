@@ -1,3 +1,6 @@
+include:
+  - traefik/docker-compose.yml
+
 services:
   backend:
     build: ./backend
@@ -21,8 +24,6 @@ services:
   frontend:
     build: ./frontend
     container_name: frontend
-    ports:
-      - "8080:80"
     networks:
       - todo-app
     labels:
@@ -30,7 +31,7 @@ services:
       # Path-based routing
       - "traefik.http.routers.frontend.rule=Host(`todo.localhost`)"
       - "traefik.http.routers.frontend.entrypoints=web"
-      - "traefik.http.services.frontend.loadbalancer.server.port=4000"
+      - "traefik.http.services.frontend.loadbalancer.server.port=80"
   database:
     image: mongo:4.4.6
     container_name: database
