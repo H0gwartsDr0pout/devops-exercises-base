@@ -18,8 +18,8 @@ services:
       - "--api.dashboard=true"
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.todo.rule=Host(`dashboard.localhost`)"
-      - "traefik.http.routers.todo.entrypoints=web"
+      - "traefik.http.routers.dashboard.rule=Host(`dashboard.localhost`)"
+      - "traefik.http.routers.dashboard.entrypoints=web"
       - "traefik.http.routers.dashboard.service=api@internal"
 networks:
   todo-app:
