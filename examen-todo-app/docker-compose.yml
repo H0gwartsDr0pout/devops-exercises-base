@@ -7,8 +7,11 @@ services:
       - MONGODB_DB=${MONGODB_DB}
       - MONGODB_USER=${MONGODB_USER}
       - MONGODB_PWD=${MONGODB_PWD}
+      - STORAGE=mongodb
     networks:
       - todo-app
+    depends_on:
+      - database
   frontend:
     build: ./frontend
     container_name: frontend
@@ -16,8 +19,20 @@ services:
       - "8080:80"
     networks:
       - todo-app
+  database:
+    image: mongo:4.4.6
+    container_name: database
+    volumes:
+      - mongodb-data:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - todo-app
 
 networks:
   todo-app:
     name: todo-app
     external: true
+
+volumes:
+  mongodb-data:
+    name: mongodb-data
