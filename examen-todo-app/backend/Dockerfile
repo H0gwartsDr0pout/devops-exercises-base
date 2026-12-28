@@ -1,5 +1,5 @@
 FROM node:20-bullseye
 WORKDIR /app/backend
 COPY . .
-RUN "npm i"
+RUN npm i
 CMD ["node", "index.js"]
